@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liga de los Jueves — tabla, resultados y goleo</title>
+<meta name="description" content="Tabla general, resultados por jornada, goleo y disciplina de la Liga de los Jueves.">
+<meta name="theme-color" content="#0b0b0a">
+<meta property="og:title" content="Liga de los Jueves — tabla, resultados y goleo">
+<meta property="og:description" content="Tabla general, resultados por jornada, goleo y disciplina.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0a'/%3E%3Cpath d='M32 10l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z' fill='%23d4a843'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0b0a; --panel:#141310; --panel-2:#1b1915; --line:#2c2921;
+    --gold:#d4a843; --gold-soft:#a8842f; --text:#efeae0; --dim:#a29c8f;
+    --win:#6fbf73; --loss:#d9574a; --draw:#c9b26b; --yellow:#f2c230; --red:#e0473b;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .tab{font-variant-numeric:tabular-nums}
+
+  header.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#15130e,var(--bg))}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .crest{width:38px;height:38px;border:1px solid var(--gold-soft);border-radius:10px;display:grid;place-items:center;color:var(--gold)}
+  .brand h1{font-size:1.15rem;margin:0;font-weight:650;letter-spacing:.01em}
+  .brand small{display:block;color:var(--dim);font-size:.8rem;font-weight:400}
+  nav.jump{display:flex;gap:18px;font-size:.85rem}
+  nav.jump a{text-decoration:none;color:var(--dim)}
+  nav.jump a:hover{color:var(--gold)}
+  @media (max-width:720px){nav.jump{display:none}}
+
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:1.25rem;margin:0 0 4px;font-weight:650}
+  .sub{color:var(--dim);font-size:.88rem;margin:0 0 18px}
+  .sub b{color:var(--text);font-weight:600}
+
+  /* resumen */
+  .resumen{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  @media (max-width:820px){.resumen{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 12px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .lider{display:flex;align-items:center;gap:16px}
+  .lider img{width:84px;height:84px;border-radius:12px;object-fit:cover}
+  .lider .n{font-size:1.2rem;font-weight:650}
+  .lider .d{color:var(--dim);font-size:.9rem}
+  .castigo{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .castigo:first-of-type{border-top:0}
+  .tarjeta{width:12px;height:16px;border-radius:2px;flex:none}
+  .tarjeta.r{background:var(--red)} .tarjeta.a{background:var(--yellow)}
+  .vacio{color:var(--dim);font-size:.9rem}
+
+  /* tabla */
+  .tabla-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  table{width:100%;border-collapse:collapse;min-width:560px}
+  th,td{padding:11px 10px;text-align:center;white-space:nowrap}
+  th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600;border-bottom:1px solid var(--line)}
+  td{border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  td.eq{text-align:left}
+  .eqcell{display:flex;align-items:center;gap:10px}
+  .eqcell img{width:30px;height:30px;border-radius:7px;object-fit:cover}
+  td.pts{font-weight:700;color:var(--gold);font-size:1.05rem}
+  td.pos{color:var(--dim);width:36px}
+  tr.top1 td.pos{color:var(--gold);font-weight:700}
+  .forma{display:inline-flex;gap:4px}
+  .forma i{width:18px;height:18px;border-radius:5px;font-style:normal;font-size:.68rem;font-weight:700;display:grid;place-items:center;color:#0b0b0a}
+  .forma .G{background:var(--win)} .forma .E{background:var(--draw)} .forma .P{background:var(--loss)}
+  @media (max-width:600px){th.hide-s,td.hide-s{display:none} #t-general{min-width:0} #t-general th,#t-general td{padding:10px 5px} #t-general td.eq{white-space:normal} .eqcell img{width:24px;height:24px}}
+
+  /* jornadas */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .chips button{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:7px 14px;border-radius:999px;font:inherit;font-size:.86rem;cursor:pointer}
+  .chips button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+  .partidos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (max-width:760px){.partidos{grid-template-columns:1fr}}
+  .partido{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .partido .meta{font-size:.75rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+  .marcador{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+  .lado{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.9rem;font-weight:600}
+  .lado img{width:58px;height:58px;border-radius:10px;object-fit:cover}
+  .score{font-size:1.7rem;font-weight:700;letter-spacing:.04em;color:var(--text)}
+  .score span{color:var(--gold-soft);padding:0 4px}
+  .detalle{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;color:var(--dim)}
+  .detalle .col div{display:flex;align-items:flex-start;gap:7px;padding:2px 0}
+  .detalle .col div.right{justify-content:flex-end;text-align:right}
+  .ico-gol{width:10px;height:10px;border-radius:50%;border:2px solid var(--text);flex:none;margin-top:5px}
+  .detalle .tarjeta{margin-top:3px}
+  .aviso{grid-column:1/-1;font-size:.82rem;color:var(--dim);font-style:italic}
+  .descanso{margin-top:14px;font-size:.88rem;color:var(--dim)}
+  .descanso b{color:var(--text);font-weight:600}
+
+  /* goleo y disciplina */
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:820px){.dos{grid-template-columns:1fr}}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:grid;grid-template-columns:28px 30px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:0}
+  .lista .p{color:var(--dim);text-align:center}
+  .lista img{width:30px;height:30px;border-radius:7px;object-fit:cover}
+  .lista .nom{font-weight:550}
+  .lista .nom small{display:block;color:var(--dim);font-weight:400;font-size:.78rem}
+  .lista .num{font-weight:700;color:var(--gold);font-size:1.05rem}
+  .barra{height:6px;border-radius:3px;background:var(--panel-2);margin-top:5px;overflow:hidden}
+  .barra i{display:block;height:100%;background:var(--gold-soft)}
+  .disc td{padding:9px 8px}
+  .chipnum{display:inline-flex;align-items:center;gap:6px}
+
+  footer{padding:26px 0 40px;color:var(--dim);font-size:.82rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  .firma{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+  .firma svg{width:16px;height:16px;color:var(--gold-soft)}
+  .firma:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="crest" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L12 15.6 6.6 18.6l1.2-6.1L3.3 8.3l6.1-.7z"/></svg></div>
+      <div><h1 id="liga-nombre">Liga de los Jueves</h1><small id="liga-temp"></small></div>
+    </div>
+    <nav class="jump">
+      <a href="#tabla">Tabla</a><a href="#jornadas">Jornadas</a><a href="#goleo">Goleo</a><a href="#disciplina">Disciplina</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="resumen">
+    <div class="wrap resumen">
+      <div class="card">
+        <h3>Va arriba</h3>
+        <div class="lider" id="lider"></div>
+      </div>
+      <div class="card">
+        <h3>Castigados para la próxima jornada</h3>
+        <div id="castigados"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tabla">
+    <div class="wrap">
+      <h2>Tabla general</h2>
+      <p class="sub" id="tabla-sub"></p>
+      <div class="tabla-wrap"><table id="t-general"></table></div>
+    </div>
+  </section>
+
+  <section id="jornadas">
+    <div class="wrap">
+      <h2>Resultados</h2>
+      <p class="sub">Toca una jornada para ver sus partidos.</p>
+      <div class="chips" id="chips" role="group" aria-label="Jornadas"></div>
+      <div id="jornada"></div>
+    </div>
+  </section>
+
+  <section id="goleo">
+    <div class="wrap dos">
+      <div>
+        <h2>Goleo</h2>
+        <p class="sub" id="goleo-sub"></p>
+        <div class="card"><ul class="lista" id="l-goleo"></ul></div>
+      </div>
+      <div id="disciplina">
+        <h2>Disciplina</h2>
+        <p class="sub">Tarjetas por equipo. Menos es mejor.</p>
+        <div class="tabla-wrap"><table class="disc" id="t-disc" style="min-width:0"></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="actualizado"></span>
+    <a class="firma" href="https://nespadron.github.io/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 46 44" aria-hidden="true"><polygon fill="currentColor" points="5,0 11.5,0 34,22.5 34,0 46,0 46,41"/><polygon fill="currentColor" points="41,44 34.5,44 12,21.5 12,44 0,44 0,3"/></svg>
+      Hecha por Néstor Aguilar
+    </a>
+  </div>
+</footer>
+
+<script src="datos.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const E = EQUIPOS;
+  const meses = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  const fFecha = f => { if(!f) return "fecha por confirmar"; const [y,m,d]=f.split("-").map(Number); return `jueves ${d} ${meses[m-1]}`; };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const logo = (k, cls="") => `<img src="${E[k].logo}" alt="Escudo de ${esc(E[k].nombre)}" ${cls} loading="lazy">`;
+
+  $("#liga-nombre").textContent = LIGA.nombre;
+  $("#liga-temp").textContent = LIGA.temporada;
+
+  // ---------- tabla ----------
+  const T = {};
+  Object.keys(E).forEach(k => T[k] = {k, pj:0, g:0, e:0, p:0, gf:0, gc:0, forma:[]});
+  JORNADAS.forEach(j => j.partidos.forEach(m => {
+    const L=T[m.local], V=T[m.visita];
+    L.pj++; V.pj++; L.gf+=m.gl; L.gc+=m.gv; V.gf+=m.gv; V.gc+=m.gl;
+    if(m.gl>m.gv){L.g++;V.p++;L.forma.push("G");V.forma.push("P");}
+    else if(m.gl<m.gv){V.g++;L.p++;V.forma.push("G");L.forma.push("P");}
+    else {L.e++;V.e++;L.forma.push("E");V.forma.push("E");}
+  }));
+  const P = LIGA.puntos;
+  const filas = Object.values(T).map(r => ({...r, dg:r.gf-r.gc, pts:r.g*P.victoria+r.e*P.empate+r.p*P.derrota}))
+    .sort((a,b)=> b.pts-a.pts || b.dg-a.dg || b.gf-a.gf || E[a.k].nombre.localeCompare(E[b.k].nombre));
+  const sg = n => n>0?`+${n}`:`${n}`;
+  $("#t-general").innerHTML = `<thead><tr><th>#</th><th style="text-align:left">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="hide-s">GF</th><th class="hide-s">GC</th><th>DG</th><th>Pts</th><th class="hide-s">Últimos</th></tr></thead><tbody>` +
+    filas.map((r,i)=>`<tr class="${i===0?'top1':''}"><td class="pos tab">${i+1}</td><td class="eq"><div class="eqcell">${logo(r.k)}<span>${esc(E[r.k].nombre)}</span></div></td><td class="tab">${r.pj}</td><td class="tab">${r.g}</td><td class="tab">${r.e}</td><td class="tab">${r.p}</td><td class="tab hide-s">${r.gf}</td><td class="tab hide-s">${r.gc}</td><td class="tab">${sg(r.dg)}</td><td class="pts tab">${r.pts}</td><td class="hide-s"><span class="forma">${r.forma.slice(-3).map(x=>`<i class="${x}">${x}</i>`).join("")}</span></td></tr>`).join("") + `</tbody>`;
+  const ultima = JORNADAS[JORNADAS.length-1];
+  $("#tabla-sub").innerHTML = `Al cierre de la jornada <b>${ultima.num}</b> (${fFecha(ultima.fecha)}). Victoria ${P.victoria}, empate ${P.empate}. Desempate: diferencia y goles a favor.`;
+
+  const l = filas[0], s = filas[1];
+  $("#lider").innerHTML = `${logo(l.k)}<div><div class="n">${esc(E[l.k].nombre)}</div><div class="d tab">${l.pts} puntos · ${l.g} ganados, ${l.e} empatado${l.e===1?'':'s'}, ${l.p} perdido${l.p===1?'':'s'} · le saca ${l.pts-s.pts} a ${esc(E[s.k].nombre)}</div></div>`;
+
+  // ---------- castigados: expulsados en la última jornada ----------
+  const cast = [];
+  ultima.partidos.forEach(m => m.rojas.forEach(([eq,n]) => cast.push({eq,n})));
+  $("#castigados").innerHTML = cast.length ? cast.map(c=>`<div class="castigo"><span class="tarjeta r" aria-label="Roja"></span><span><b>${esc(c.n)}</b> · ${esc(E[c.eq].nombre)}</span></div>`).join("") + `<p class="vacio" style="margin:10px 0 0">Expulsado en la jornada ${ultima.num}: no juega la siguiente.</p>` : `<p class="vacio">Nadie. Todos disponibles.</p>`;
+
+  // ---------- jornadas ----------
+  const chips = $("#chips");
+  const pintar = idx => {
+    [...chips.children].forEach((b,i)=>b.setAttribute("aria-pressed", i===idx));
+    const j = JORNADAS[idx];
+    const html = j.partidos.map(m => {
+      const izq = (lista, eq) => lista.filter(x=>x[0]===eq);
+      const filasDet = eq => {
+        const lado = eq===m.local ? "" : "right";
+        const g = izq(m.goles, eq).map(([,n,c])=>`<div class="${lado}"><span class="ico-gol" aria-label="Gol"></span>${esc(n)}${c>1?` (${c})`:""}</div>`);
+        const a = izq(m.amarillas, eq).map(([,n])=>`<div class="${lado}"><span class="tarjeta a" aria-label="Amarilla"></span>${esc(n)}</div>`);
+        const r = izq(m.rojas, eq).map(([,n])=>`<div class="${lado}"><span class="tarjeta r" aria-label="Roja"></span>${esc(n)}</div>`);
+        return [...g,...a,...r].join("");
+      };
+      const det = j.sinDetalle ? `<div class="detalle"><div class="aviso">Sin cédula todavía: el marcador sale de la tabla oficial.</div></div>`
+        : (m.goles.length||m.amarillas.length||m.rojas.length) ? `<div class="detalle"><div class="col">${filasDet(m.local)}</div><div class="col">${filasDet(m.visita)}</div>${m.goles.length===0 && (m.gl+m.gv)>0?'<div class="aviso">La imagen de esta jornada no trae quién anotó.</div>':''}</div>` : "";
+      return `<article class="partido"><div class="meta">${m.cancha?`Cancha ${m.cancha}`:"Jornada "+j.num} · Final</div>
+        <div class="marcador"><div class="lado">${logo(m.local)}<span>${esc(E[m.local].nombre)}</span></div>
+        <div class="score tab">${m.gl}<span>–</span>${m.gv}</div>
+        <div class="lado">${logo(m.visita)}<span>${esc(E[m.visita].nombre)}</span></div></div>${det}</article>`;
+    }).join("");
+    $("#jornada").innerHTML = `<p class="sub">${j.sinDetalle?"Jornadas 3 y 4 · 5 y 12 nov":"Jornada "+j.num+" · "+fFecha(j.fecha)}</p><div class="partidos">${html}</div>` +
+      (j.descansa?`<p class="descanso">Descansó: <b>${esc(E[j.descansa].nombre)}</b></p>`:"");
+  };
+  JORNADAS.forEach((j,i)=>{ const b=document.createElement("button"); b.type="button"; b.textContent = j.sinDetalle?`J${j.num.replace(" y ","–")}`:`J${j.num}`; b.addEventListener("click",()=>pintar(i)); chips.appendChild(b); });
+  pintar(JORNADAS.length-1);
+
+  // ---------- goleo ----------
+  const G = {}; let conAutor = 0, total = 0;
+  JORNADAS.forEach(j=>j.partidos.forEach(m=>{ total += m.gl+m.gv; m.goles.forEach(([eq,n,c])=>{ const k=eq+"|"+n; (G[k] ||= {eq,n,g:0}).g += c; conAutor += c; }); }));
+  const gol = Object.values(G).sort((a,b)=>b.g-a.g || a.n.localeCompare(b.n));
+  const max = gol.length?gol[0].g:1;
+  let pos=0, prev=null;
+  $("#l-goleo").innerHTML = gol.map((x,i)=>{ if(x.g!==prev){pos=i+1;prev=x.g;} return `<li><span class="p tab">${pos}</span>${logo(x.eq)}<span class="nom">${esc(x.n)}<small>${esc(E[x.eq].nombre)}</small><div class="barra"><i style="width:${x.g/max*100}%"></i></div></span><span class="num tab">${x.g}</span></li>`; }).join("");
+  $("#goleo-sub").innerHTML = `<b>${conAutor} de ${total}</b> goles con autor registrado. Los demás llegan cuando haya cédula.`;
+
+  // ---------- disciplina ----------
+  const D = {}; Object.keys(E).forEach(k=>D[k]={a:0,r:0});
+  JORNADAS.forEach(j=>j.partidos.forEach(m=>{ m.amarillas.forEach(([eq])=>D[eq].a++); m.rojas.forEach(([eq])=>D[eq].r++); }));
+  const disc = Object.entries(D).map(([k,v])=>({k,...v,pts:v.a+v.r*3})).sort((a,b)=>a.pts-b.pts || a.r-b.r);
+  $("#t-disc").innerHTML = `<thead><tr><th style="text-align:left">Equipo</th><th><span class="chipnum"><span class="tarjeta a"></span></span></th><th><span class="chipnum"><span class="tarjeta r"></span></span></th></tr></thead><tbody>` +
+    disc.map(r=>`<tr><td class="eq"><div class="eqcell">${logo(r.k)}<span>${esc(E[r.k].nombre)}</span></div></td><td class="tab">${r.a}</td><td class="tab">${r.r}</td></tr>`).join("") + `</tbody>`;
+
+  $("#actualizado").textContent = `${LIGA.nombre} · actualizado a la jornada ${ultima.num}`;
+})();
+</script>
+</body>
+</html>
