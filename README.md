@@ -2,7 +2,7 @@
 
 Tabla general, resultados por jornada, goleo, disciplina y castigados de una liga amateur de fútbol.
 
-**En vivo:** https://nespadron.github.io/Torneo/
+**En vivo:** https://ligadelosjueves.github.io/
 
 ## Cómo funciona
 

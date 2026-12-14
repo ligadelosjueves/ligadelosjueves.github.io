@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 284" role="img" aria-label="Escudo de la Liga de los Jueves">
+  <defs>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6dc8c"/><stop offset=".45" stop-color="#c9952f"/><stop offset=".7" stop-color="#f1d27a"/><stop offset="1" stop-color="#9c6f1f"/>
+    </linearGradient>
+    <radialGradient id="fondo" cx=".5" cy=".35" r=".75">
+      <stop offset="0" stop-color="#23201a"/><stop offset="1" stop-color="#0b0a08"/>
+    </radialGradient>
+    <clipPath id="dentro"><path d="M120 22 L210 46 V138 C210 197 170 234 120 256 C70 234 30 197 30 138 V46 Z"/></clipPath>
+  </defs>
+  <path d="M120 6 L226 35 V138 C226 208 178 250 120 276 C62 250 14 208 14 138 V35 Z" fill="url(#oro)"/>
+  <path d="M120 14 L218 41 V138 C218 203 174 242 120 266 C66 242 22 203 22 138 V41 Z" fill="#0b0a08"/>
+  <path d="M120 22 L210 46 V138 C210 197 170 234 120 256 C70 234 30 197 30 138 V46 Z" fill="url(#fondo)"/>
+  <g clip-path="url(#dentro)" stroke="#c9952f" stroke-opacity=".13" stroke-width="2" fill="none">
+    <circle cx="120" cy="150" r="58"/><line x1="0" y1="150" x2="240" y2="150"/>
+  </g>
+  <g fill="url(#oro)">
+    <path id="s" d="M0-7 2 -2.2 7.3-2.2 3 1 4.6 6 0 3 -4.6 6 -3 1 -7.3-2.2 -2 -2.2Z" transform="translate(80 64)"/>
+    <use href="#s" transform="translate(20 -4)"/><use href="#s" transform="translate(40 -6)"/><use href="#s" transform="translate(60 -4)"/><use href="#s" transform="translate(80 0)"/>
+  </g>
+  <text x="120" y="98" text-anchor="middle" fill="#efe6cf" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="21" letter-spacing="4">LIGA DE LOS</text>
+  <rect x="86" y="112" width="40" height="56" rx="4" fill="#f2c230" transform="rotate(-15 106 140)"/>
+  <rect x="114" y="112" width="40" height="56" rx="4" fill="#e0473b" transform="rotate(14 134 140)"/>
+  <g transform="translate(0 4)">
+    <path d="M128 150 H170 a6 6 0 0 1 6 6 v4 a6 6 0 0 1 -6 6 H128 Z" fill="url(#oro)" stroke="#0b0a08" stroke-width="3"/>
+    <circle cx="116" cy="170" r="25" fill="url(#oro)" stroke="#0b0a08" stroke-width="3"/>
+    <circle cx="116" cy="170" r="9" fill="#0b0a08"/>
+    <rect x="132" y="153" width="12" height="5" rx="2" fill="#0b0a08"/>
+    <circle cx="92" cy="148" r="7" fill="none" stroke="url(#oro)" stroke-width="3.5"/>
+  </g>
+  <path d="M4 206 L36 200 L36 236 L4 242 L16 222 Z" fill="#9c6f1f"/>
+  <path d="M236 206 L204 200 L204 236 L236 242 L224 222 Z" fill="#9c6f1f"/>
+  <path d="M28 196 Q120 184 212 196 V232 Q120 220 28 232 Z" fill="url(#oro)" stroke="#0b0a08" stroke-width="2"/>
+  <text x="120" y="223" text-anchor="middle" fill="#0b0a08" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="30" letter-spacing="5">JUEVES</text>
+  <text x="120" y="250" text-anchor="middle" fill="#c9952f" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="600" font-size="11" letter-spacing="3">EST. 2026</text>
+</svg>

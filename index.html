@@ -3,160 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liga de los Jueves — tabla, resultados y goleo</title>
-<meta name="description" content="Tabla general, resultados por jornada, goleo y disciplina de la Liga de los Jueves.">
-<meta name="theme-color" content="#0b0b0a">
-<meta property="og:title" content="Liga de los Jueves — tabla, resultados y goleo">
-<meta property="og:description" content="Tabla general, resultados por jornada, goleo y disciplina.">
+<title>Liga de los Jueves · Otoño 2026</title>
+<meta name="description" content="Tabla general, resultados, goleo y tarjetas de la Liga de los Jueves, jornada por jornada.">
+<meta name="theme-color" content="#0b0a08">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0a'/%3E%3Cpath d='M32 10l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z' fill='%23d4a843'/%3E%3C/svg%3E">
+<meta property="og:title" content="Liga de los Jueves · Otoño 2026">
+<meta property="og:description" content="Tabla, resultados, goleo y tarjetas, jornada por jornada.">
+<meta property="og:image" content="https://ligadelosjueves.github.io/og.jpg">
+<meta property="og:url" content="https://ligadelosjueves.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0b0a; --panel:#141310; --panel-2:#1b1915; --line:#2c2921;
-    --gold:#d4a843; --gold-soft:#a8842f; --text:#efeae0; --dim:#a29c8f;
-    --win:#6fbf73; --loss:#d9574a; --draw:#c9b26b; --yellow:#f2c230; --red:#e0473b;
+    --bg:#0b0a08; --panel:#13110e; --panel-2:#1a1814; --line:#2a261e; --line-2:#3a3427;
+    --gold:#d9a93f; --gold-hi:#f3d27a; --gold-lo:#9c6f1f;
+    --text:#f1ebdd; --dim:#9f978a;
+    --win:#5fb36a; --loss:#d65446; --draw:#c7ad62; --yellow:#f2c230; --red:#e0473b;
+    --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+    --oro:linear-gradient(135deg,#f6dc8c 0%,#c9952f 45%,#f1d27a 70%,#9c6f1f 100%);
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
   a{color:inherit}
   img{display:block;max-width:100%}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
   .tab{font-variant-numeric:tabular-nums}
+  .cond{font-family:var(--cond)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-  header.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#15130e,var(--bg))}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand .crest{width:38px;height:38px;border:1px solid var(--gold-soft);border-radius:10px;display:grid;place-items:center;color:var(--gold)}
-  .brand h1{font-size:1.15rem;margin:0;font-weight:650;letter-spacing:.01em}
-  .brand small{display:block;color:var(--dim);font-size:.8rem;font-weight:400}
-  nav.jump{display:flex;gap:18px;font-size:.85rem}
-  nav.jump a{text-decoration:none;color:var(--dim)}
-  nav.jump a:hover{color:var(--gold)}
-  @media (max-width:720px){nav.jump{display:none}}
+  /* barra superior */
+  .top{position:sticky;top:0;z-index:20;background:rgba(11,10,8,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--cond);font-weight:700;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase}
+  .marca img{width:28px;height:28px}
+  nav.jump{display:flex;gap:4px}
+  nav.jump a{text-decoration:none;color:var(--dim);font-family:var(--cond);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.88rem;padding:6px 10px;border-radius:8px}
+  nav.jump a:hover{color:var(--gold-hi);background:var(--panel)}
+  @media (max-width:640px){nav.jump a:not(.prio){display:none}}
 
-  section{padding:34px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:1.25rem;margin:0 0 4px;font-weight:650}
-  .sub{color:var(--dim);font-size:.88rem;margin:0 0 18px}
+  /* portada */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(60% 80% at 22% 40%,rgba(217,169,63,.16),transparent 70%),
+      repeating-linear-gradient(115deg,transparent 0 46px,rgba(217,169,63,.035) 46px 92px);}
+  .hero svg.cancha{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:760px;opacity:.07;pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding:46px 20px 40px}
+  .escudo{width:230px;filter:drop-shadow(0 16px 40px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(217,169,63,.18))}
+  .escudo svg{width:100%;height:auto;display:block}
+  .kicker{font-family:var(--cond);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:.9rem;margin:0 0 6px}
+  .hero h1{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1;font-size:clamp(2rem,4.2vw,3rem);margin:0 0 12px}
+  .hero h1 span{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:var(--dim);margin:0 0 22px;max-width:46ch}
+  .parrilla{display:flex;gap:10px;flex-wrap:wrap}
+  .parrilla a{display:block;width:54px;height:54px;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);transition:transform .2s,border-color .2s}
+  .parrilla a:hover{transform:translateY(-3px);border-color:var(--c)}
+  .parrilla img{width:100%;height:100%;object-fit:cover}
+  @media (max-width:760px){
+    .hero .wrap{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px;padding:30px 20px}
+    .escudo{width:170px}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .parrilla{justify-content:center}
+  }
+
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  .cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1.5rem;margin:0;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:6px;height:20px;border-radius:2px;background:var(--oro)}
+  .sub{color:var(--dim);font-size:.88rem;margin:0}
   .sub b{color:var(--text);font-weight:600}
 
-  /* resumen */
-  .resumen{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
-  @media (max-width:820px){.resumen{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .card h3{margin:0 0 12px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
-  .lider{display:flex;align-items:center;gap:16px}
-  .lider img{width:84px;height:84px;border-radius:12px;object-fit:cover}
-  .lider .n{font-size:1.2rem;font-weight:650}
-  .lider .d{color:var(--dim);font-size:.9rem}
-  .castigo{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-  .castigo:first-of-type{border-top:0}
-  .tarjeta{width:12px;height:16px;border-radius:2px;flex:none}
+  /* tarjetas resumen */
+  .resumen{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+  @media (max-width:900px){.resumen{grid-template-columns:1fr 1fr}.resumen .card:first-child{grid-column:1/-1}}
+  @media (max-width:560px){.resumen{grid-template-columns:1fr}}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;overflow:hidden}
+  .card.glow{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 60%),var(--panel)}
+  .card h3{margin:0 0 14px;font-family:var(--cond);font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .fila{display:flex;align-items:center;gap:14px}
+  .fila img{width:74px;height:74px;border-radius:14px;object-fit:cover;flex:none}
+  .grande{font-family:var(--cond);font-weight:700;font-size:1.45rem;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+  .d{color:var(--dim);font-size:.88rem}
+  .cifra{font-family:var(--cond);font-weight:800;font-size:2.3rem;line-height:1;background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:auto}
+  .castigo{display:flex;align-items:center;gap:10px;padding:6px 0}
+  .tarjeta{width:12px;height:16px;border-radius:2px;flex:none;display:inline-block}
   .tarjeta.r{background:var(--red)} .tarjeta.a{background:var(--yellow)}
   .vacio{color:var(--dim);font-size:.9rem}
 
   /* tabla */
-  .tabla-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-  table{width:100%;border-collapse:collapse;min-width:560px}
-  th,td{padding:11px 10px;text-align:center;white-space:nowrap}
-  th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600;border-bottom:1px solid var(--line)}
+  .tabla-wrap{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:12px 10px;text-align:center;white-space:nowrap}
+  th{font-family:var(--cond);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600;border-bottom:1px solid var(--line);background:var(--panel-2)}
   td{border-bottom:1px solid var(--line)}
-  tr:last-child td{border-bottom:0}
-  td.eq{text-align:left}
-  .eqcell{display:flex;align-items:center;gap:10px}
-  .eqcell img{width:30px;height:30px;border-radius:7px;object-fit:cover}
-  td.pts{font-weight:700;color:var(--gold);font-size:1.05rem}
-  td.pos{color:var(--dim);width:36px}
-  tr.top1 td.pos{color:var(--gold);font-weight:700}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr{transition:background .15s}
+  tbody tr:hover{background:var(--panel-2)}
+  td.eq{text-align:left;position:relative}
+  td.pos{width:44px;font-family:var(--cond);font-weight:700;font-size:1.1rem;color:var(--dim);position:relative}
+  td.pos::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 3px 3px 0;background:var(--c)}
+  tr.top1 td.pos{color:var(--gold-hi)}
+  .eqcell{display:flex;align-items:center;gap:12px;font-weight:600}
+  .eqcell img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+  td.pts{font-family:var(--cond);font-weight:800;font-size:1.35rem;color:var(--gold-hi)}
   .forma{display:inline-flex;gap:4px}
-  .forma i{width:18px;height:18px;border-radius:5px;font-style:normal;font-size:.68rem;font-weight:700;display:grid;place-items:center;color:#0b0b0a}
+  .forma i{width:20px;height:20px;border-radius:5px;font-style:normal;font-family:var(--cond);font-size:.78rem;font-weight:700;display:grid;place-items:center;color:#0b0a08}
   .forma .G{background:var(--win)} .forma .E{background:var(--draw)} .forma .P{background:var(--loss)}
-  @media (max-width:600px){th.hide-s,td.hide-s{display:none} #t-general{min-width:0} #t-general th,#t-general td{padding:10px 5px} #t-general td.eq{white-space:normal} .eqcell img{width:24px;height:24px}}
+  @media (max-width:640px){
+    th.hide-s,td.hide-s{display:none}
+    th,td{padding:10px 5px}
+    td.eq{white-space:normal}
+    .eqcell{gap:8px;font-size:.92rem}
+    .eqcell img{width:26px;height:26px}
+  }
 
   /* jornadas */
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .chips button{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:7px 14px;border-radius:999px;font:inherit;font-size:.86rem;cursor:pointer}
-  .chips button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .chips button{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:8px 16px;border-radius:999px;font-family:var(--cond);font-weight:700;letter-spacing:.08em;font-size:.95rem;cursor:pointer;transition:all .15s}
+  .chips button:hover{color:var(--text);border-color:var(--line-2)}
+  .chips button[aria-pressed="true"]{background:var(--oro);color:#0b0a08;border-color:transparent}
+  .jinfo{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:.9rem;margin-bottom:12px}
+  .jinfo b{color:var(--text);font-weight:600}
   .partidos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  @media (max-width:760px){.partidos{grid-template-columns:1fr}}
-  .partido{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .partido .meta{font-size:.75rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+  @media (max-width:780px){.partidos{grid-template-columns:1fr}}
+  .partido{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .partido .franja{height:4px;background:linear-gradient(90deg,var(--cl) 0 50%,var(--cv) 50% 100%)}
+  .partido .in{padding:16px}
+  .partido .meta{font-family:var(--cond);font-size:.8rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between}
   .marcador{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
-  .lado{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.9rem;font-weight:600}
-  .lado img{width:58px;height:58px;border-radius:10px;object-fit:cover}
-  .score{font-size:1.7rem;font-weight:700;letter-spacing:.04em;color:var(--text)}
-  .score span{color:var(--gold-soft);padding:0 4px}
-  .detalle{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;color:var(--dim)}
+  .lado{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-weight:600;font-size:.92rem}
+  .lado img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+  .lado.gana{color:var(--gold-hi)}
+  .score{font-family:var(--cond);font-size:2.4rem;font-weight:800;letter-spacing:.02em;line-height:1}
+  .score span{color:var(--gold-lo);padding:0 6px;font-weight:600}
+  .detalle{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.85rem;color:var(--dim)}
   .detalle .col div{display:flex;align-items:flex-start;gap:7px;padding:2px 0}
   .detalle .col div.right{justify-content:flex-end;text-align:right}
-  .ico-gol{width:10px;height:10px;border-radius:50%;border:2px solid var(--text);flex:none;margin-top:5px}
   .detalle .tarjeta{margin-top:3px}
+  .ico-gol{width:11px;height:11px;border-radius:50%;border:2px solid var(--text);flex:none;margin-top:5px}
   .aviso{grid-column:1/-1;font-size:.82rem;color:var(--dim);font-style:italic}
-  .descanso{margin-top:14px;font-size:.88rem;color:var(--dim)}
-  .descanso b{color:var(--text);font-weight:600}
 
   /* goleo y disciplina */
-  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media (max-width:820px){.dos{grid-template-columns:1fr}}
+  .dos{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+  @media (max-width:860px){.dos{grid-template-columns:1fr}}
+  .bota{display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;margin-bottom:14px;border:1px solid var(--line-2);background:radial-gradient(130% 160% at 100% 0%,rgba(217,169,63,.22),transparent 60%),var(--panel)}
+  .bota img{width:70px;height:70px;border-radius:14px;object-fit:cover}
   .lista{list-style:none;margin:0;padding:0}
-  .lista li{display:grid;grid-template-columns:28px 30px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+  .lista li{display:grid;grid-template-columns:26px 30px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
   .lista li:first-child{border-top:0}
-  .lista .p{color:var(--dim);text-align:center}
+  .lista .p{color:var(--dim);text-align:center;font-family:var(--cond);font-weight:700}
   .lista img{width:30px;height:30px;border-radius:7px;object-fit:cover}
-  .lista .nom{font-weight:550}
+  .lista .nom{font-weight:600;min-width:0}
   .lista .nom small{display:block;color:var(--dim);font-weight:400;font-size:.78rem}
-  .lista .num{font-weight:700;color:var(--gold);font-size:1.05rem}
-  .barra{height:6px;border-radius:3px;background:var(--panel-2);margin-top:5px;overflow:hidden}
-  .barra i{display:block;height:100%;background:var(--gold-soft)}
-  .disc td{padding:9px 8px}
-  .chipnum{display:inline-flex;align-items:center;gap:6px}
+  .lista .num{font-family:var(--cond);font-weight:800;color:var(--gold-hi);font-size:1.25rem}
+  .barra{height:5px;border-radius:3px;background:var(--panel-2);margin-top:6px;overflow:hidden}
+  .barra i{display:block;height:100%;background:var(--c)}
+  .disc .eqcell img{width:28px;height:28px}
+  .tarjetas-bar{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-start;max-width:120px}
+  .tarjetas-bar .tarjeta{width:8px;height:11px}
 
-  footer{padding:26px 0 40px;color:var(--dim);font-size:.82rem}
+  footer{padding:30px 0 44px;color:var(--dim);font-size:.84rem}
   footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
   .firma{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-  .firma svg{width:16px;height:16px;color:var(--gold-soft)}
+  .firma svg{width:16px;height:16px;color:var(--gold)}
   .firma:hover{color:var(--text)}
+
+  .entra{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .entra.si{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand">
-      <div class="crest" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L12 15.6 6.6 18.6l1.2-6.1L3.3 8.3l6.1-.7z"/></svg></div>
-      <div><h1 id="liga-nombre">Liga de los Jueves</h1><small id="liga-temp"></small></div>
-    </div>
-    <nav class="jump">
-      <a href="#tabla">Tabla</a><a href="#jornadas">Jornadas</a><a href="#goleo">Goleo</a><a href="#disciplina">Disciplina</a>
+    <a class="marca" href="#"><img src="favicon.svg" alt="" width="28" height="28"><span>Liga de los Jueves</span></a>
+    <nav class="jump" aria-label="Secciones">
+      <a class="prio" href="#tabla">Tabla</a><a class="prio" href="#jornadas">Jornadas</a><a href="#goleo">Goleo</a><a href="#disciplina">Disciplina</a>
     </nav>
   </div>
 </header>
 
 <main>
+  <div class="hero">
+    <svg class="cancha" viewBox="0 0 680 440" fill="none" stroke="#d9a93f" stroke-width="3" aria-hidden="true"><rect x="10" y="10" width="660" height="420" rx="4"/><line x1="340" y1="10" x2="340" y2="430"/><circle cx="340" cy="220" r="62"/><circle cx="340" cy="220" r="4" fill="#d9a93f"/><rect x="10" y="110" width="110" height="220"/><rect x="560" y="110" width="110" height="220"/><rect x="10" y="165" width="40" height="110"/><rect x="630" y="165" width="40" height="110"/><path d="M120 180a55 55 0 0 1 0 80M560 180a55 55 0 0 0 0 80"/></svg>
+    <div class="wrap">
+      <div class="escudo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 284" role="img" aria-label="Escudo de la Liga de los Jueves">
+  <defs>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6dc8c"/><stop offset=".45" stop-color="#c9952f"/><stop offset=".7" stop-color="#f1d27a"/><stop offset="1" stop-color="#9c6f1f"/>
+    </linearGradient>
+    <radialGradient id="fondo" cx=".5" cy=".35" r=".75">
+      <stop offset="0" stop-color="#23201a"/><stop offset="1" stop-color="#0b0a08"/>
+    </radialGradient>
+    <clipPath id="dentro"><path d="M120 22 L210 46 V138 C210 197 170 234 120 256 C70 234 30 197 30 138 V46 Z"/></clipPath>
+  </defs>
+  <path d="M120 6 L226 35 V138 C226 208 178 250 120 276 C62 250 14 208 14 138 V35 Z" fill="url(#oro)"/>
+  <path d="M120 14 L218 41 V138 C218 203 174 242 120 266 C66 242 22 203 22 138 V41 Z" fill="#0b0a08"/>
+  <path d="M120 22 L210 46 V138 C210 197 170 234 120 256 C70 234 30 197 30 138 V46 Z" fill="url(#fondo)"/>
+  <g clip-path="url(#dentro)" stroke="#c9952f" stroke-opacity=".13" stroke-width="2" fill="none">
+    <circle cx="120" cy="150" r="58"/><line x1="0" y1="150" x2="240" y2="150"/>
+  </g>
+  <g fill="url(#oro)">
+    <path id="s" d="M0-7 2 -2.2 7.3-2.2 3 1 4.6 6 0 3 -4.6 6 -3 1 -7.3-2.2 -2 -2.2Z" transform="translate(80 64)"/>
+    <use href="#s" transform="translate(20 -4)"/><use href="#s" transform="translate(40 -6)"/><use href="#s" transform="translate(60 -4)"/><use href="#s" transform="translate(80 0)"/>
+  </g>
+  <text x="120" y="98" text-anchor="middle" fill="#efe6cf" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="21" letter-spacing="4">LIGA DE LOS</text>
+  <rect x="86" y="112" width="40" height="56" rx="4" fill="#f2c230" transform="rotate(-15 106 140)"/>
+  <rect x="114" y="112" width="40" height="56" rx="4" fill="#e0473b" transform="rotate(14 134 140)"/>
+  <g transform="translate(0 4)">
+    <path d="M128 150 H170 a6 6 0 0 1 6 6 v4 a6 6 0 0 1 -6 6 H128 Z" fill="url(#oro)" stroke="#0b0a08" stroke-width="3"/>
+    <circle cx="116" cy="170" r="25" fill="url(#oro)" stroke="#0b0a08" stroke-width="3"/>
+    <circle cx="116" cy="170" r="9" fill="#0b0a08"/>
+    <rect x="132" y="153" width="12" height="5" rx="2" fill="#0b0a08"/>
+    <circle cx="92" cy="148" r="7" fill="none" stroke="url(#oro)" stroke-width="3.5"/>
+  </g>
+  <path d="M4 206 L36 200 L36 236 L4 242 L16 222 Z" fill="#9c6f1f"/>
+  <path d="M236 206 L204 200 L204 236 L236 242 L224 222 Z" fill="#9c6f1f"/>
+  <path d="M28 196 Q120 184 212 196 V232 Q120 220 28 232 Z" fill="url(#oro)" stroke="#0b0a08" stroke-width="2"/>
+  <text x="120" y="223" text-anchor="middle" fill="#0b0a08" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="30" letter-spacing="5">JUEVES</text>
+  <text x="120" y="250" text-anchor="middle" fill="#c9952f" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="600" font-size="11" letter-spacing="3">EST. 2026</text>
+</svg></div>
+      <div>
+        <p class="kicker" id="kicker"></p>
+        <h1><span id="liga-nombre">Liga de los Jueves</span></h1>
+        <p class="lead">Tabla, resultados, goleo y tarjetas, jornada por jornada.</p>
+        <div class="parrilla" id="parrilla" aria-label="Equipos"></div>
+      </div>
+    </div>
+  </div>
+
   <section id="resumen">
     <div class="wrap resumen">
-      <div class="card">
-        <h3>Va arriba</h3>
-        <div class="lider" id="lider"></div>
-      </div>
-      <div class="card">
-        <h3>Castigados para la próxima jornada</h3>
-        <div id="castigados"></div>
-      </div>
+      <div class="card glow entra" id="c-lider"><h3>Va arriba</h3><div id="lider"></div></div>
+      <div class="card entra"><h3>Bota de oro</h3><div id="pichichi"></div></div>
+      <div class="card entra"><h3>Castigados próxima jornada</h3><div id="castigados"></div></div>
     </div>
   </section>
 
   <section id="tabla">
     <div class="wrap">
-      <h2>Tabla general</h2>
-      <p class="sub" id="tabla-sub"></p>
-      <div class="tabla-wrap"><table id="t-general"></table></div>
+      <div class="cab"><h2>Tabla general</h2><p class="sub" id="tabla-sub"></p></div>
+      <div class="tabla-wrap entra"><table id="t-general"></table></div>
     </div>
   </section>
 
   <section id="jornadas">
     <div class="wrap">
-      <h2>Resultados</h2>
-      <p class="sub">Toca una jornada para ver sus partidos.</p>
+      <div class="cab"><h2>Resultados</h2><p class="sub">Toca una jornada.</p></div>
       <div class="chips" id="chips" role="group" aria-label="Jornadas"></div>
       <div id="jornada"></div>
     </div>
@@ -165,14 +263,12 @@
   <section id="goleo">
     <div class="wrap dos">
       <div>
-        <h2>Goleo</h2>
-        <p class="sub" id="goleo-sub"></p>
+        <div class="cab"><h2>Goleo</h2><p class="sub" id="goleo-sub"></p></div>
         <div class="card"><ul class="lista" id="l-goleo"></ul></div>
       </div>
       <div id="disciplina">
-        <h2>Disciplina</h2>
-        <p class="sub">Tarjetas por equipo. Menos es mejor.</p>
-        <div class="tabla-wrap"><table class="disc" id="t-disc" style="min-width:0"></table></div>
+        <div class="cab"><h2>Disciplina</h2><p class="sub">Del más limpio al más tarjeteado.</p></div>
+        <div class="tabla-wrap"><table class="disc" id="t-disc"></table></div>
       </div>
     </div>
   </section>
@@ -194,12 +290,14 @@
   const $ = s => document.querySelector(s);
   const E = EQUIPOS;
   const meses = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-  const fFecha = f => { if(!f) return "fecha por confirmar"; const [y,m,d]=f.split("-").map(Number); return `jueves ${d} ${meses[m-1]}`; };
+  const fFecha = f => { if(!f) return ""; const [y,m,d]=f.split("-").map(Number); return `jueves ${d} ${meses[m-1]}`; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const logo = (k, cls="") => `<img src="${E[k].logo}" alt="Escudo de ${esc(E[k].nombre)}" ${cls} loading="lazy">`;
+  const logo = k => `<img src="${E[k].logo}" alt="Escudo de ${esc(E[k].nombre)}" loading="lazy" width="64" height="64">`;
+  const ultima = JORNADAS[JORNADAS.length-1];
 
   $("#liga-nombre").textContent = LIGA.nombre;
-  $("#liga-temp").textContent = LIGA.temporada;
+  $("#kicker").textContent = `${LIGA.temporada} · Jornada ${ultima.num}`;
+  $("#parrilla").innerHTML = Object.keys(E).map(k=>`<a href="#tabla" style="--c:${E[k].color}" title="${esc(E[k].nombre)}">${logo(k)}</a>`).join("");
 
   // ---------- tabla ----------
   const T = {};
@@ -215,18 +313,18 @@
   const filas = Object.values(T).map(r => ({...r, dg:r.gf-r.gc, pts:r.g*P.victoria+r.e*P.empate+r.p*P.derrota}))
     .sort((a,b)=> b.pts-a.pts || b.dg-a.dg || b.gf-a.gf || E[a.k].nombre.localeCompare(E[b.k].nombre));
   const sg = n => n>0?`+${n}`:`${n}`;
-  $("#t-general").innerHTML = `<thead><tr><th>#</th><th style="text-align:left">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="hide-s">GF</th><th class="hide-s">GC</th><th>DG</th><th>Pts</th><th class="hide-s">Últimos</th></tr></thead><tbody>` +
-    filas.map((r,i)=>`<tr class="${i===0?'top1':''}"><td class="pos tab">${i+1}</td><td class="eq"><div class="eqcell">${logo(r.k)}<span>${esc(E[r.k].nombre)}</span></div></td><td class="tab">${r.pj}</td><td class="tab">${r.g}</td><td class="tab">${r.e}</td><td class="tab">${r.p}</td><td class="tab hide-s">${r.gf}</td><td class="tab hide-s">${r.gc}</td><td class="tab">${sg(r.dg)}</td><td class="pts tab">${r.pts}</td><td class="hide-s"><span class="forma">${r.forma.slice(-3).map(x=>`<i class="${x}">${x}</i>`).join("")}</span></td></tr>`).join("") + `</tbody>`;
-  const ultima = JORNADAS[JORNADAS.length-1];
-  $("#tabla-sub").innerHTML = `Al cierre de la jornada <b>${ultima.num}</b> (${fFecha(ultima.fecha)}). Victoria ${P.victoria}, empate ${P.empate}. Desempate: diferencia y goles a favor.`;
+  $("#t-general").innerHTML = `<thead><tr><th>#</th><th style="text-align:left">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="hide-s">GF</th><th class="hide-s">GC</th><th>DG</th><th>Pts</th><th class="hide-s">Racha</th></tr></thead><tbody>` +
+    filas.map((r,i)=>`<tr class="${i===0?'top1':''}" style="--c:${E[r.k].color}"><td class="pos tab">${i+1}</td><td class="eq"><div class="eqcell">${logo(r.k)}<span>${esc(E[r.k].nombre)}</span></div></td><td class="tab">${r.pj}</td><td class="tab">${r.g}</td><td class="tab">${r.e}</td><td class="tab">${r.p}</td><td class="tab hide-s">${r.gf}</td><td class="tab hide-s">${r.gc}</td><td class="tab">${sg(r.dg)}</td><td class="pts tab">${r.pts}</td><td class="hide-s"><span class="forma">${r.forma.slice(-3).map(x=>`<i class="${x}" title="${{G:'Ganó',E:'Empató',P:'Perdió'}[x]}">${x}</i>`).join("")}</span></td></tr>`).join("") + `</tbody>`;
+  $("#tabla-sub").innerHTML = `Al cierre de la jornada <b>${ultima.num}</b>. Desempate: diferencia, luego goles a favor.`;
 
   const l = filas[0], s = filas[1];
-  $("#lider").innerHTML = `${logo(l.k)}<div><div class="n">${esc(E[l.k].nombre)}</div><div class="d tab">${l.pts} puntos · ${l.g} ganados, ${l.e} empatado${l.e===1?'':'s'}, ${l.p} perdido${l.p===1?'':'s'} · le saca ${l.pts-s.pts} a ${esc(E[s.k].nombre)}</div></div>`;
+  $("#c-lider").style.setProperty("--c", E[l.k].color);
+  $("#lider").innerHTML = `<div class="fila">${logo(l.k)}<div><div class="grande">${esc(E[l.k].nombre)}</div><div class="d tab">${l.g}G · ${l.e}E · ${l.p}P · +${l.pts-s.pts} sobre ${esc(E[s.k].nombre)}</div></div><div class="cifra tab">${l.pts}</div></div>`;
 
   // ---------- castigados: expulsados en la última jornada ----------
   const cast = [];
   ultima.partidos.forEach(m => m.rojas.forEach(([eq,n]) => cast.push({eq,n})));
-  $("#castigados").innerHTML = cast.length ? cast.map(c=>`<div class="castigo"><span class="tarjeta r" aria-label="Roja"></span><span><b>${esc(c.n)}</b> · ${esc(E[c.eq].nombre)}</span></div>`).join("") + `<p class="vacio" style="margin:10px 0 0">Expulsado en la jornada ${ultima.num}: no juega la siguiente.</p>` : `<p class="vacio">Nadie. Todos disponibles.</p>`;
+  $("#castigados").innerHTML = cast.length ? cast.map(c=>`<div class="castigo"><span class="tarjeta r" aria-label="Roja"></span><span><b>${esc(c.n)}</b><br><span class="d">${esc(E[c.eq].nombre)}</span></span></div>`).join("") + `<p class="d" style="margin:10px 0 0">Expulsado en la J${ultima.num}: se pierde el siguiente partido.</p>` : `<p class="vacio">Nadie. Todos disponibles.</p>`;
 
   // ---------- jornadas ----------
   const chips = $("#chips");
@@ -234,25 +332,25 @@
     [...chips.children].forEach((b,i)=>b.setAttribute("aria-pressed", i===idx));
     const j = JORNADAS[idx];
     const html = j.partidos.map(m => {
-      const izq = (lista, eq) => lista.filter(x=>x[0]===eq);
+      const de = (lista, eq) => lista.filter(x=>x[0]===eq);
       const filasDet = eq => {
         const lado = eq===m.local ? "" : "right";
-        const g = izq(m.goles, eq).map(([,n,c])=>`<div class="${lado}"><span class="ico-gol" aria-label="Gol"></span>${esc(n)}${c>1?` (${c})`:""}</div>`);
-        const a = izq(m.amarillas, eq).map(([,n])=>`<div class="${lado}"><span class="tarjeta a" aria-label="Amarilla"></span>${esc(n)}</div>`);
-        const r = izq(m.rojas, eq).map(([,n])=>`<div class="${lado}"><span class="tarjeta r" aria-label="Roja"></span>${esc(n)}</div>`);
+        const g = de(m.goles, eq).map(([,n,c])=>`<div class="${lado}"><span class="ico-gol" aria-label="Gol"></span>${esc(n)}${c>1?` (${c})`:""}</div>`);
+        const a = de(m.amarillas, eq).map(([,n])=>`<div class="${lado}"><span class="tarjeta a" aria-label="Amarilla"></span>${esc(n)}</div>`);
+        const r = de(m.rojas, eq).map(([,n])=>`<div class="${lado}"><span class="tarjeta r" aria-label="Roja"></span>${esc(n)}</div>`);
         return [...g,...a,...r].join("");
       };
-      const det = j.sinDetalle ? `<div class="detalle"><div class="aviso">Sin cédula todavía: el marcador sale de la tabla oficial.</div></div>`
-        : (m.goles.length||m.amarillas.length||m.rojas.length) ? `<div class="detalle"><div class="col">${filasDet(m.local)}</div><div class="col">${filasDet(m.visita)}</div>${m.goles.length===0 && (m.gl+m.gv)>0?'<div class="aviso">La imagen de esta jornada no trae quién anotó.</div>':''}</div>` : "";
-      return `<article class="partido"><div class="meta">${m.cancha?`Cancha ${m.cancha}`:"Jornada "+j.num} · Final</div>
-        <div class="marcador"><div class="lado">${logo(m.local)}<span>${esc(E[m.local].nombre)}</span></div>
+      const det = j.sinDetalle ? `<div class="detalle"><div class="aviso">Sin cédula: el marcador sale de la tabla oficial.</div></div>`
+        : (m.goles.length||m.amarillas.length||m.rojas.length) ? `<div class="detalle"><div class="col">${filasDet(m.local)}</div><div class="col">${filasDet(m.visita)}</div>${m.goles.length===0 && (m.gl+m.gv)>0?'<div class="aviso">Sin goleadores en la imagen de esta jornada.</div>':''}</div>` : "";
+      const gl = m.gl>m.gv ? "gana" : "", gv = m.gv>m.gl ? "gana" : "";
+      return `<article class="partido" style="--cl:${E[m.local].color};--cv:${E[m.visita].color}"><div class="franja"></div><div class="in"><div class="meta"><span>${m.cancha?`Cancha ${m.cancha}`:""}</span><span>Final</span></div>
+        <div class="marcador"><div class="lado ${gl}">${logo(m.local)}<span>${esc(E[m.local].nombre)}</span></div>
         <div class="score tab">${m.gl}<span>–</span>${m.gv}</div>
-        <div class="lado">${logo(m.visita)}<span>${esc(E[m.visita].nombre)}</span></div></div>${det}</article>`;
+        <div class="lado ${gv}">${logo(m.visita)}<span>${esc(E[m.visita].nombre)}</span></div></div>${det}</div></article>`;
     }).join("");
-    $("#jornada").innerHTML = `<p class="sub">${j.sinDetalle?"Jornadas 3 y 4 · 5 y 12 nov":"Jornada "+j.num+" · "+fFecha(j.fecha)}</p><div class="partidos">${html}</div>` +
-      (j.descansa?`<p class="descanso">Descansó: <b>${esc(E[j.descansa].nombre)}</b></p>`:"");
+    $("#jornada").innerHTML = `<div class="jinfo"><span><b>Jornada ${j.num}</b> · ${fFecha(j.fecha)}</span>${j.descansa?`<span>Descansó: <b>${esc(E[j.descansa].nombre)}</b></span>`:""}</div><div class="partidos">${html}</div>`;
   };
-  JORNADAS.forEach((j,i)=>{ const b=document.createElement("button"); b.type="button"; b.textContent = j.sinDetalle?`J${j.num.replace(" y ","–")}`:`J${j.num}`; b.addEventListener("click",()=>pintar(i)); chips.appendChild(b); });
+  JORNADAS.forEach((j,i)=>{ const b=document.createElement("button"); b.type="button"; b.textContent=`J${j.num}`; b.setAttribute("aria-label",`Jornada ${j.num}`); b.addEventListener("click",()=>pintar(i)); chips.appendChild(b); });
   pintar(JORNADAS.length-1);
 
   // ---------- goleo ----------
@@ -261,17 +359,22 @@
   const gol = Object.values(G).sort((a,b)=>b.g-a.g || a.n.localeCompare(b.n));
   const max = gol.length?gol[0].g:1;
   let pos=0, prev=null;
-  $("#l-goleo").innerHTML = gol.map((x,i)=>{ if(x.g!==prev){pos=i+1;prev=x.g;} return `<li><span class="p tab">${pos}</span>${logo(x.eq)}<span class="nom">${esc(x.n)}<small>${esc(E[x.eq].nombre)}</small><div class="barra"><i style="width:${x.g/max*100}%"></i></div></span><span class="num tab">${x.g}</span></li>`; }).join("");
-  $("#goleo-sub").innerHTML = `<b>${conAutor} de ${total}</b> goles con autor registrado. Los demás llegan cuando haya cédula.`;
+  $("#l-goleo").innerHTML = gol.map((x,i)=>{ if(x.g!==prev){pos=i+1;prev=x.g;} return `<li style="--c:${E[x.eq].color}"><span class="p tab">${pos}</span>${logo(x.eq)}<span class="nom">${esc(x.n)}<small>${esc(E[x.eq].nombre)}</small><div class="barra"><i style="width:${x.g/max*100}%"></i></div></span><span class="num tab">${x.g}</span></li>`; }).join("");
+  $("#goleo-sub").innerHTML = `<b>${conAutor} de ${total}</b> goles con autor. El resto llega con las cédulas.`;
+  if(gol.length){ const t=gol[0]; $("#pichichi").innerHTML = `<div class="fila">${logo(t.eq)}<div><div class="grande">${esc(t.n)}</div><div class="d">${esc(E[t.eq].nombre)}</div></div><div class="cifra tab">${t.g}</div></div>`; }
 
   // ---------- disciplina ----------
   const D = {}; Object.keys(E).forEach(k=>D[k]={a:0,r:0});
   JORNADAS.forEach(j=>j.partidos.forEach(m=>{ m.amarillas.forEach(([eq])=>D[eq].a++); m.rojas.forEach(([eq])=>D[eq].r++); }));
   const disc = Object.entries(D).map(([k,v])=>({k,...v,pts:v.a+v.r*3})).sort((a,b)=>a.pts-b.pts || a.r-b.r);
-  $("#t-disc").innerHTML = `<thead><tr><th style="text-align:left">Equipo</th><th><span class="chipnum"><span class="tarjeta a"></span></span></th><th><span class="chipnum"><span class="tarjeta r"></span></span></th></tr></thead><tbody>` +
-    disc.map(r=>`<tr><td class="eq"><div class="eqcell">${logo(r.k)}<span>${esc(E[r.k].nombre)}</span></div></td><td class="tab">${r.a}</td><td class="tab">${r.r}</td></tr>`).join("") + `</tbody>`;
+  $("#t-disc").innerHTML = `<thead><tr><th style="text-align:left">Equipo</th><th class="hide-s"></th><th aria-label="Amarillas"><span class="tarjeta a"></span></th><th aria-label="Rojas"><span class="tarjeta r"></span></th></tr></thead><tbody>` +
+    disc.map(r=>`<tr><td class="eq"><div class="eqcell">${logo(r.k)}<span>${esc(E[r.k].nombre)}</span></div></td><td class="hide-s"><span class="tarjetas-bar">${'<span class="tarjeta a"></span>'.repeat(r.a)}${'<span class="tarjeta r"></span>'.repeat(r.r)}</span></td><td class="tab">${r.a}</td><td class="tab">${r.r}</td></tr>`).join("") + `</tbody>`;
 
-  $("#actualizado").textContent = `${LIGA.nombre} · actualizado a la jornada ${ultima.num}`;
+  $("#actualizado").textContent = `${LIGA.nombre} · ${LIGA.temporada} · actualizada a la jornada ${ultima.num}`;
+
+  // ---------- entrada suave ----------
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add("si");io.unobserve(e.target);} }),{threshold:.12}) : null;
+  document.querySelectorAll(".entra").forEach(el => io ? io.observe(el) : el.classList.add("si"));
 })();
 </script>
 </body>
