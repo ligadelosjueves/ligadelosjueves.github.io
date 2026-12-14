@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liga de los Jueves · Otoño 2026</title>
 <meta name="description" content="Tabla general, resultados, goleo y tarjetas de la Liga de los Jueves, jornada por jornada.">
-<meta name="theme-color" content="#0b0a08">
+<meta name="theme-color" content="#0a1a10">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Liga de los Jueves · Otoño 2026">
 <meta property="og:description" content="Tabla, resultados, goleo y tarjetas, jornada por jornada.">
-<meta property="og:image" content="https://ligadelosjueves.github.io/og.jpg">
+<meta property="og:image" content="https://ligadelosjueves.github.io/og.png">
 <meta property="og:url" content="https://ligadelosjueves.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -20,12 +20,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0a08; --panel:#13110e; --panel-2:#1a1814; --line:#2a261e; --line-2:#3a3427;
-    --gold:#d9a93f; --gold-hi:#f3d27a; --gold-lo:#9c6f1f;
-    --text:#f1ebdd; --dim:#9f978a;
+    --bg:#0a1a10; --panel:#0f2418; --panel-2:#143020; --line:#1f3d2a; --line-2:#2c5239;
+    --gold:#ffd23f; --gold-hi:#ffd23f; --gold-lo:#7fa88a; --cal:#f4f1e6;
+    --text:#f4f1e6; --dim:#9db5a3;
     --win:#5fb36a; --loss:#d65446; --draw:#c7ad62; --yellow:#f2c230; --red:#e0473b;
     --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
-    --oro:linear-gradient(135deg,#f6dc8c 0%,#c9952f 45%,#f1d27a 70%,#9c6f1f 100%);
+    --oro:linear-gradient(#ffd23f,#ffd23f);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -39,7 +39,7 @@
   :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
   /* barra superior */
-  .top{position:sticky;top:0;z-index:20;background:rgba(11,10,8,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top{position:sticky;top:0;z-index:20;background:rgba(10,26,16,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
   .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--cond);font-weight:700;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase}
   .marca img{width:28px;height:28px}
@@ -50,17 +50,16 @@
 
   /* portada */
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero::before{content:"";position:absolute;inset:0;background:
-      radial-gradient(60% 80% at 22% 40%,rgba(217,169,63,.16),transparent 70%),
-      repeating-linear-gradient(115deg,transparent 0 46px,rgba(217,169,63,.035) 46px 92px);}
-  .hero svg.cancha{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:760px;opacity:.07;pointer-events:none}
+  .hero{background:repeating-linear-gradient(90deg,#123821 0 80px,#154126 80px 160px)}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 25% 50%,transparent 30%,rgba(6,18,10,.55) 100%)}
+  .hero svg.cancha{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:760px;opacity:.22;pointer-events:none}
   .hero .wrap{position:relative;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding:46px 20px 40px}
-  .escudo{width:230px;filter:drop-shadow(0 16px 40px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(217,169,63,.18))}
+  .escudo{width:210px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
   .escudo svg{width:100%;height:auto;display:block}
-  .kicker{font-family:var(--cond);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:.9rem;margin:0 0 6px}
+  .kicker{font-family:var(--cond);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:.9rem;margin:0 0 6px}
   .hero h1{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1;font-size:clamp(2rem,4.2vw,3rem);margin:0 0 12px}
-  .hero h1 span{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{color:var(--dim);margin:0 0 22px;max-width:46ch}
+  .hero h1 span{color:var(--cal)}
+  .hero p.lead{color:#cfe0d3;margin:0 0 22px;max-width:46ch}
   .parrilla{display:flex;gap:10px;flex-wrap:wrap}
   .parrilla a{display:block;width:54px;height:54px;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);transition:transform .2s,border-color .2s}
   .parrilla a:hover{transform:translateY(-3px);border-color:var(--c)}
@@ -90,7 +89,7 @@
   .fila img{width:74px;height:74px;border-radius:14px;object-fit:cover;flex:none}
   .grande{font-family:var(--cond);font-weight:700;font-size:1.45rem;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
   .d{color:var(--dim);font-size:.88rem}
-  .cifra{font-family:var(--cond);font-weight:800;font-size:2.3rem;line-height:1;background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:auto}
+  .cifra{font-family:var(--cond);font-weight:800;font-size:2.3rem;line-height:1;color:var(--gold);margin-left:auto}
   .castigo{display:flex;align-items:center;gap:10px;padding:6px 0}
   .tarjeta{width:12px;height:16px;border-radius:2px;flex:none;display:inline-block}
   .tarjeta.r{background:var(--red)} .tarjeta.a{background:var(--yellow)}
@@ -113,7 +112,7 @@
   .eqcell img{width:34px;height:34px;border-radius:8px;object-fit:cover}
   td.pts{font-family:var(--cond);font-weight:800;font-size:1.35rem;color:var(--gold-hi)}
   .forma{display:inline-flex;gap:4px}
-  .forma i{width:20px;height:20px;border-radius:5px;font-style:normal;font-family:var(--cond);font-size:.78rem;font-weight:700;display:grid;place-items:center;color:#0b0a08}
+  .forma i{width:20px;height:20px;border-radius:5px;font-style:normal;font-family:var(--cond);font-size:.78rem;font-weight:700;display:grid;place-items:center;color:#0a1a10}
   .forma .G{background:var(--win)} .forma .E{background:var(--draw)} .forma .P{background:var(--loss)}
   @media (max-width:640px){
     th.hide-s,td.hide-s{display:none}
@@ -127,7 +126,7 @@
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
   .chips button{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:8px 16px;border-radius:999px;font-family:var(--cond);font-weight:700;letter-spacing:.08em;font-size:.95rem;cursor:pointer;transition:all .15s}
   .chips button:hover{color:var(--text);border-color:var(--line-2)}
-  .chips button[aria-pressed="true"]{background:var(--oro);color:#0b0a08;border-color:transparent}
+  .chips button[aria-pressed="true"]{background:var(--oro);color:#0a1a10;border-color:transparent}
   .jinfo{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:.9rem;margin-bottom:12px}
   .jinfo b{color:var(--text);font-weight:600}
   .partidos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -152,7 +151,7 @@
   /* goleo y disciplina */
   .dos{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
   @media (max-width:860px){.dos{grid-template-columns:1fr}}
-  .bota{display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;margin-bottom:14px;border:1px solid var(--line-2);background:radial-gradient(130% 160% at 100% 0%,rgba(217,169,63,.22),transparent 60%),var(--panel)}
+  .bota{display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;margin-bottom:14px;border:1px solid var(--line-2);background:radial-gradient(130% 160% at 100% 0%,rgba(255,210,63,.14),transparent 60%),var(--panel)}
   .bota img{width:70px;height:70px;border-radius:14px;object-fit:cover}
   .lista{list-style:none;margin:0;padding:0}
   .lista li{display:grid;grid-template-columns:26px 30px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
@@ -190,49 +189,32 @@
 
 <main>
   <div class="hero">
-    <svg class="cancha" viewBox="0 0 680 440" fill="none" stroke="#d9a93f" stroke-width="3" aria-hidden="true"><rect x="10" y="10" width="660" height="420" rx="4"/><line x1="340" y1="10" x2="340" y2="430"/><circle cx="340" cy="220" r="62"/><circle cx="340" cy="220" r="4" fill="#d9a93f"/><rect x="10" y="110" width="110" height="220"/><rect x="560" y="110" width="110" height="220"/><rect x="10" y="165" width="40" height="110"/><rect x="630" y="165" width="40" height="110"/><path d="M120 180a55 55 0 0 1 0 80M560 180a55 55 0 0 0 0 80"/></svg>
+    <svg class="cancha" viewBox="0 0 680 440" fill="none" stroke="#f4f1e6" stroke-width="3" aria-hidden="true"><rect x="10" y="10" width="660" height="420" rx="4"/><line x1="340" y1="10" x2="340" y2="430"/><circle cx="340" cy="220" r="62"/><circle cx="340" cy="220" r="4" fill="#f4f1e6"/><rect x="10" y="110" width="110" height="220"/><rect x="560" y="110" width="110" height="220"/><rect x="10" y="165" width="40" height="110"/><rect x="630" y="165" width="40" height="110"/><path d="M120 180a55 55 0 0 1 0 80M560 180a55 55 0 0 0 0 80"/></svg>
     <div class="wrap">
       <div class="escudo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 284" role="img" aria-label="Escudo de la Liga de los Jueves">
-  <defs>
-    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f6dc8c"/><stop offset=".45" stop-color="#c9952f"/><stop offset=".7" stop-color="#f1d27a"/><stop offset="1" stop-color="#9c6f1f"/>
-    </linearGradient>
-    <radialGradient id="fondo" cx=".5" cy=".35" r=".75">
-      <stop offset="0" stop-color="#23201a"/><stop offset="1" stop-color="#0b0a08"/>
-    </radialGradient>
-    <clipPath id="dentro"><path d="M120 22 L210 46 V138 C210 197 170 234 120 256 C70 234 30 197 30 138 V46 Z"/></clipPath>
-  </defs>
-  <path d="M120 6 L226 35 V138 C226 208 178 250 120 276 C62 250 14 208 14 138 V35 Z" fill="url(#oro)"/>
-  <path d="M120 14 L218 41 V138 C218 203 174 242 120 266 C66 242 22 203 22 138 V41 Z" fill="#0b0a08"/>
-  <path d="M120 22 L210 46 V138 C210 197 170 234 120 256 C70 234 30 197 30 138 V46 Z" fill="url(#fondo)"/>
-  <g clip-path="url(#dentro)" stroke="#c9952f" stroke-opacity=".13" stroke-width="2" fill="none">
-    <circle cx="120" cy="150" r="58"/><line x1="0" y1="150" x2="240" y2="150"/>
-  </g>
-  <g fill="url(#oro)">
-    <path id="s" d="M0-7 2 -2.2 7.3-2.2 3 1 4.6 6 0 3 -4.6 6 -3 1 -7.3-2.2 -2 -2.2Z" transform="translate(80 64)"/>
-    <use href="#s" transform="translate(20 -4)"/><use href="#s" transform="translate(40 -6)"/><use href="#s" transform="translate(60 -4)"/><use href="#s" transform="translate(80 0)"/>
-  </g>
-  <text x="120" y="98" text-anchor="middle" fill="#efe6cf" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="21" letter-spacing="4">LIGA DE LOS</text>
-  <rect x="86" y="112" width="40" height="56" rx="4" fill="#f2c230" transform="rotate(-15 106 140)"/>
-  <rect x="114" y="112" width="40" height="56" rx="4" fill="#e0473b" transform="rotate(14 134 140)"/>
-  <g transform="translate(0 4)">
-    <path d="M128 150 H170 a6 6 0 0 1 6 6 v4 a6 6 0 0 1 -6 6 H128 Z" fill="url(#oro)" stroke="#0b0a08" stroke-width="3"/>
-    <circle cx="116" cy="170" r="25" fill="url(#oro)" stroke="#0b0a08" stroke-width="3"/>
-    <circle cx="116" cy="170" r="9" fill="#0b0a08"/>
-    <rect x="132" y="153" width="12" height="5" rx="2" fill="#0b0a08"/>
-    <circle cx="92" cy="148" r="7" fill="none" stroke="url(#oro)" stroke-width="3.5"/>
-  </g>
-  <path d="M4 206 L36 200 L36 236 L4 242 L16 222 Z" fill="#9c6f1f"/>
-  <path d="M236 206 L204 200 L204 236 L236 242 L224 222 Z" fill="#9c6f1f"/>
-  <path d="M28 196 Q120 184 212 196 V232 Q120 220 28 232 Z" fill="url(#oro)" stroke="#0b0a08" stroke-width="2"/>
-  <text x="120" y="223" text-anchor="middle" fill="#0b0a08" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="30" letter-spacing="5">JUEVES</text>
-  <text x="120" y="250" text-anchor="middle" fill="#c9952f" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="600" font-size="11" letter-spacing="3">EST. 2026</text>
+  <defs><clipPath id="campo"><path d="M120 24 L208 47 V138 C208 196 169 232 120 254 C71 232 32 196 32 138 V47 Z"/></clipPath></defs>
+  <path d="M120 6 L226 35 V138 C226 208 178 250 120 276 C62 250 14 208 14 138 V35 Z" fill="#f4f1e6"/>
+  <path d="M120 15 L217 41 V138 C217 202 173 241 120 265 C67 241 23 202 23 138 V41 Z" fill="#0f2a1a"/>
+  <path d="M120 24 L208 47 V138 C208 196 169 232 120 254 C71 232 32 196 32 138 V47 Z" fill="#14361f"/>
+  <g clip-path="url(#campo)" fill="#17401f"><rect x="0" y="60" width="240" height="22"/><rect x="0" y="104" width="240" height="22"/><rect x="0" y="148" width="240" height="22"/><rect x="0" y="192" width="240" height="22"/><rect x="0" y="236" width="240" height="22"/></g>
+  <g clip-path="url(#campo)" fill="none" stroke="#f4f1e6" stroke-opacity=".18" stroke-width="2"><circle cx="120" cy="150" r="46"/><line x1="0" y1="150" x2="240" y2="150"/></g>
+  <text x="120" y="84" text-anchor="middle" fill="#f4f1e6" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="22" letter-spacing="4">LIGA DE LOS</text>
+  <rect x="74" y="98" width="36" height="52" rx="4" fill="#ffd23f" stroke="#0f2a1a" stroke-width="2.5" transform="rotate(-18 92 124)"/>
+  <rect x="98" y="94" width="36" height="52" rx="4" fill="#e0473b" stroke="#0f2a1a" stroke-width="2.5" transform="rotate(-4 116 120)"/>
+  <path d="M134 104 V158 a20 20 0 0 1 -40 0" fill="none" stroke="#0f2a1a" stroke-width="20"/>
+  <path d="M134 104 V158 a20 20 0 0 1 -40 0" fill="none" stroke="#f4f1e6" stroke-width="13"/>
+  <circle cx="134" cy="100" r="9.5" fill="#0f2a1a"/><circle cx="134" cy="100" r="7" fill="#f4f1e6"/>
+  <g transform="translate(141 104)"><rect x="-1.5" y="-1.5" width="43" height="33" fill="#0f2a1a"/><rect width="40" height="30" fill="#ffd23f"/><rect width="20" height="15" fill="#e0473b"/><rect x="20" y="15" width="20" height="15" fill="#e0473b"/></g>
+  <g transform="translate(147 143)"><path d="M30 0 H5 a5 5 0 0 0 -5 5 v4 a5 5 0 0 0 5 5 H30 Z" fill="#f4f1e6" stroke="#0f2a1a" stroke-width="3"/><circle cx="34" cy="16" r="16" fill="#f4f1e6" stroke="#0f2a1a" stroke-width="3"/><circle cx="34" cy="16" r="5.5" fill="#0f2a1a"/><rect x="9" y="3" width="8" height="4" rx="1.5" fill="#0f2a1a"/></g>
+  <path d="M4 206 L36 200 L36 236 L4 242 L16 222 Z" fill="#c9a12c"/>
+  <path d="M236 206 L204 200 L204 236 L236 242 L224 222 Z" fill="#c9a12c"/>
+  <path d="M28 196 Q120 184 212 196 V232 Q120 220 28 232 Z" fill="#ffd23f" stroke="#0f2a1a" stroke-width="2.5"/>
+  <text x="120" y="223" text-anchor="middle" fill="#0f2a1a" font-family="'Barlow Condensed','Arial Narrow',sans-serif" font-weight="800" font-size="30" letter-spacing="5">JUEVES</text>
 </svg></div>
       <div>
         <p class="kicker" id="kicker"></p>
         <h1><span id="liga-nombre">Liga de los Jueves</span></h1>
         <p class="lead">Tabla, resultados, goleo y tarjetas, jornada por jornada.</p>
-        <div class="parrilla" id="parrilla" aria-label="Equipos"></div>
       </div>
     </div>
   </div>
@@ -297,7 +279,6 @@
 
   $("#liga-nombre").textContent = LIGA.nombre;
   $("#kicker").textContent = `${LIGA.temporada} · Jornada ${ultima.num}`;
-  $("#parrilla").innerHTML = Object.keys(E).map(k=>`<a href="#tabla" style="--c:${E[k].color}" title="${esc(E[k].nombre)}">${logo(k)}</a>`).join("");
 
   // ---------- tabla ----------
   const T = {};
